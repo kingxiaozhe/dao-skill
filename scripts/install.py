@@ -25,6 +25,7 @@ TOP_LEVEL_FILES = (
 
 PAYLOAD_GLOBS = (
     "agents/*.yaml",
+    "security/*.json",
     "references/*.md",
     "examples/*.md",
     "scripts/*.py",
@@ -42,12 +43,15 @@ REQUIRED_INSTALLED_FILES = (
     "CONTRIBUTING.md",
     "test-prompts.json",
     "agents/openai.yaml",
+    "agents/interface.yaml",
+    "security/permission_policy.json",
     "assets/dao-skill-banner.png",
     "references/dao-framework.md",
     "references/evaluation-rubric.md",
     "references/evolution-protocol.md",
     "references/first-principles-framework.md",
     "references/meta-thinking-framework.md",
+    "references/operating-contract.md",
     "references/production-skill-patterns.md",
     "references/runtime-workspace.md",
     "references/self-evolving-skill-system.md",

@@ -19,6 +19,9 @@ class InstallerTests(unittest.TestCase):
     def test_payload_excludes_repository_and_runtime_state(self) -> None:
         relative = {path.as_posix() for path in payload_files(self.source)}
         self.assertIn("SKILL.md", relative)
+        self.assertIn("agents/interface.yaml", relative)
+        self.assertIn("security/permission_policy.json", relative)
+        self.assertIn("references/operating-contract.md", relative)
         self.assertIn("references/runtime-workspace.md", relative)
         self.assertNotIn(".git/config", relative)
         self.assertFalse(any(path.startswith(".github/") for path in relative))

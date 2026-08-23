@@ -19,8 +19,11 @@ REQUIRED_FILES = {
     "CONTRIBUTING.md",
     "SECURITY.md",
     "agents/openai.yaml",
+    "agents/interface.yaml",
+    "security/permission_policy.json",
     "assets/dao-skill-banner.png",
     "references/runtime-workspace.md",
+    "references/operating-contract.md",
     "scripts/behavior_contract_check.py",
     "scripts/evaluation_check.py",
     "scripts/evolution_check.py",
@@ -35,7 +38,7 @@ REQUIRED_FILES = {
 }
 
 ALLOWED_ROOT_FILES = REQUIRED_FILES | {"LICENSE"}
-ALLOWED_TOP_LEVEL = {".github", "agents", "assets", "examples", "references", "scripts"}
+ALLOWED_TOP_LEVEL = {".github", "agents", "assets", "examples", "references", "scripts", "security"}
 
 FORBIDDEN_NAMES = {".DS_Store", ".env"}
 TEXT_SUFFIXES = {
@@ -117,7 +120,9 @@ def allowed_layout(rel: str) -> bool:
     if path.parts[0] == ".github":
         return len(path.parts) == 3 and path.parts[1] == "workflows" and path.suffix in {".yml", ".yaml"}
     if path.parts[0] == "agents":
-        return rel == "agents/openai.yaml"
+        return rel in {"agents/openai.yaml", "agents/interface.yaml"}
+    if path.parts[0] == "security":
+        return len(path.parts) == 2 and path.suffix == ".json"
     if path.parts[0] == "assets":
         return len(path.parts) == 2 and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
     if path.parts[0] in {"examples", "references"}:

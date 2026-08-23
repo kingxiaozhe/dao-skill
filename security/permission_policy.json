@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-08-23",
+  "capabilities": {
+    "file_write": {
+      "decision": "approved",
+      "reviewer": "Local operator",
+      "scope": "Safe installer staging, explicit installation targets, and temporary regression-test directories only.",
+      "reason": "File writes are required for atomic installation and isolated tests; target validation, external backups, and restore checks constrain the operation.",
+      "expires_at": "2027-08-23",
+      "evidence": [
+        "scripts/install.py target and backup validation",
+        "scripts/test_install.py isolated temporary directories"
+      ],
+      "target_enforcement": {
+        "openai": "agent path lock plus explicit install authorization",
+        "claude": "adapter metadata and operator review",
+        "generic": "operator review before installation",
+        "vscode": "workspace trust plus operator review"
+      }
+    },
+    "subprocess": {
+      "decision": "approved",
+      "reviewer": "Local operator",
+      "scope": "Python validation commands and local Git metadata inspection; no remote shell execution.",
+      "reason": "Subprocesses run deterministic repository, installer, and validator checks; remote inline execution is explicitly forbidden.",
+      "expires_at": "2027-08-23",
+      "evidence": [
+        "scripts/run_checks.py fixed local validator command set",
+        "scripts/repository_check.py local Git inspection"
+      ],
+      "target_enforcement": {
+        "openai": "sandbox and command authorization policy",
+        "claude": "adapter metadata and operator review",
+        "generic": "operator review before command execution",
+        "vscode": "workspace trust plus terminal confirmation"
+      }
+    }
+  }
+}

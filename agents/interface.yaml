@@ -1,0 +1,22 @@
+interface:
+  display_name: "Dao Skill"
+  short_description: "Design, evaluate, and evolve verifiable Agent Skills."
+  default_prompt: "Use dao-skill to find the root problem and produce the smallest evidence-backed Skill change."
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "generic"
+  activation:
+    mode: "auto"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "bash"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "allow-metadata-only"
+  degradation:
+    openai: "instructions-only"
+    generic: "instructions-only"
